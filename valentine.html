@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine 💘</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        /* Corner images */
+        
+        .corner {
+            position: fixed;
+            width: 130px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+            z-index: 1;
+        }
+        
+        .top-left {
+            top: 15px;
+            left: 15px;
+        }
+        
+        .top-right {
+            top: 15px;
+            right: 15px;
+        }
+        
+        .bottom-left {
+            bottom: 15px;
+            left: 15px;
+        }
+        
+        .bottom-right {
+            bottom: 15px;
+            right: 15px;
+        }
+        
+        h1 {
+            font-size: 38px;
+            color: #b30000;
+            text-align: center;
+            margin-bottom: 5px;
+            z-index: 2;
+        }
+        
+        #timer {
+            font-size: 16px;
+            color: #800000;
+            margin-bottom: 10px;
+            z-index: 2;
+        }
+        
+        #msg {
+            font-size: 18px;
+            color: #800000;
+            height: 24px;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+        
+        .buttons {
+            position: relative;
+            width: 320px;
+            height: 120px;
+            z-index: 2;
+        }
+        
+        button {
+            padding: 15px 35px;
+            font-size: 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+            transition: left 0.3s ease, top 0.3s ease, transform 0.3s ease;
+        }
+        
+        #yes {
+            background-color: #ff3366;
+            color: white;
+            left: 0;
+            top: 40px;
+        }
+        
+        #no {
+            background-color: white;
+            color: black;
+            right: 0;
+            top: 40px;
+        }
+        /* Floating hearts */
+        
+        .heart {
+            position: absolute;
+            color: red;
+            animation: float 6s linear infinite;
+            z-index: 0;
+        }
+        
+        @keyframes float {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+        /* Love letter popup */
+        
+        #letter {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+        
+        #letterContent {
+            background: #fff0f5;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 320px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 📸 Corner Photos -->
+    <img src="photo1.jpg" class="corner top-left">
+    <img src="photo2.jpg" class="corner top-right">
+    <img src="photo3.jpg" class="corner bottom-left">
+    <img src="photo4.jpg" class="corner bottom-right">
+
+    <h1>Will you be my Valentine? 💖</h1>
+    <div id="timer">Time thinking: 0 seconds ⏳</div>
+    <p id="msg"></p>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClicked()">YES 💘</button>
+        <button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 😏</button>
+    </div>
+
+    <!-- 💌 Love Letter -->
+    <div id="letter">
+        <div id="letterContent">
+            <h2>My Love 💌</h2>
+            <p>
+                From this moment on, you’re officially my Valentine ❤️<br><br>Thankyou for choosing me my babygurl !.I Love you sooo freakin muchhh 😍😍😍<br><br>Looking forward to making more beautiful memories together.💞
+            </p>
+            <button onclick="closeLetter()">Close 💖</button>
+        </div>
+    </div>
+
+    <!-- 🎵 Background Music -->
+    <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+    <script>
+        /* Timer */
+        let seconds = 0;
+        setInterval(() => {
+            seconds++;
+            document.getElementById("timer").innerText =
+                `Time thinking: ${seconds} seconds ⏳`;
+        }, 1000);
+
+        /* NO button movement */
+        const messages = [
+            "Nice try 😏",
+            "Almost 😂",
+            "You know the answer ❤️",
+            "Stop teasing 😭"
+        ];
+        let msgIndex = 0;
+
+        function moveNo() {
+            const noBtn = document.getElementById("no");
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            noBtn.style.left = Math.random() * maxX + "px";
+            noBtn.style.top = Math.random() * maxY + "px";
+
+            document.getElementById("msg").innerText =
+                messages[msgIndex % messages.length];
+            msgIndex++;
+        }
+
+        /* YES grows slowly */
+        let scale = 1;
+        setInterval(() => {
+            scale += 0.02;
+            document.getElementById("yes").style.transform = `scale(${scale})`;
+        }, 4000);
+
+        /* Floating hearts */
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.bottom = "0";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 400);
+
+        /* YES clicked */
+        function yesClicked() {
+            confetti();
+            document.getElementById("letter").style.display = "flex";
+        }
+
+        /* Confetti */
+        function confetti() {
+            for (let i = 0; i < 150; i++) {
+                const c = document.createElement("div");
+                c.style.position = "absolute";
+                c.style.width = "8px";
+                c.style.height = "8px";
+                c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+                c.style.left = Math.random() * window.innerWidth + "px";
+                c.style.top = "-10px";
+                document.body.appendChild(c);
+
+                c.animate(
+                    [{
+                        transform: "translateY(0)"
+                    }, {
+                        transform: `translateY(${window.innerHeight}px)`
+                    }], {
+                        duration: Math.random() * 2000 + 2000
+                    }
+                );
+
+                setTimeout(() => c.remove(), 4000);
+            }
+        }
+
+        function closeLetter() {
+            document.getElementById("letter").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>
